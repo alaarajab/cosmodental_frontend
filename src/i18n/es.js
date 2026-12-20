@@ -379,7 +379,7 @@ const es = {
     ],
     teamTitle: "Conozca a nuestros dentistas",
     portrait: (name) => `Retrato de ${name}`,
-    wholeTeam: "Conozca a todo el equipo",
+    wholeTeam: "Conozca a nuestros dentistas",
     galleryTitle: "Nuestro consultorio",
     reviewsTitle: "Lo que dicen nuestros pacientes",
     reviewsText: "Lea las opiniones de nuestros pacientes en Google y, si le hemos atendido, le agradeceríamos mucho que compartiera su experiencia.",

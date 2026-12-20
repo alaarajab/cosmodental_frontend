@@ -386,7 +386,7 @@ const en = {
     ],
     teamTitle: "Meet Our Dentists",
     portrait: (name) => `Portrait of ${name}`,
-    wholeTeam: "Meet the Whole Team",
+    wholeTeam: "Meet Our Dentists",
     galleryTitle: "Our Office & Smiles",
     reviewsTitle: "What Our Patients Say",
     reviewsText: "Read honest reviews from our patients on Google — and if we’ve cared for you, we’d be grateful if you shared your experience.",
