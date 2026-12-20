@@ -35,6 +35,7 @@ const es = {
     hoursCall: "Llámenos para conocer nuestro horario actual.",
     breadcrumb: "Ruta de navegación",
     learnMore: "Más información",
+    meetTeam: "Conozca a todo el equipo",
   },
 
   display: {

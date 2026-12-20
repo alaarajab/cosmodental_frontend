@@ -33,6 +33,7 @@ const en = {
     hoursCall: "Call us for current office hours.",
     breadcrumb: "Breadcrumb",
     learnMore: "Learn more",
+    meetTeam: "Meet the whole team",
   },
 
   display: {

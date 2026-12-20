@@ -7,6 +7,7 @@ import { CLINIC } from "../../config/clinic";
 import { offerActive, initialOfferShown } from "../../config/offer";
 import { useLang } from "../../i18n";
 import { pageFromPath, SERVICE_IDS } from "../../i18n/pages";
+import { DENTISTS } from "../../config/team";
 
 const MENU_KEYS = ["home", "services", "staff", "offer", "contact"];
 
@@ -15,12 +16,29 @@ function Header() {
   const { t, to } = useLang();
   const currentKey = pageFromPath(location.pathname)?.key || "";
   const isHome = currentKey === "home";
-  const onServicePage = currentKey === "services" || currentKey.startsWith("service:");
-  const serviceLinks = SERVICE_IDS.map((id) => ({
-    path: to(`service:${id}`),
-    label: t.services[id].name,
-    current: currentKey === `service:${id}`,
-  }));
+  // Menu items that open a dropdown list: the links inside, and when the
+  // item stays highlighted (on its own page and on each sub-page).
+  const DROPDOWNS = {
+    services: {
+      active: currentKey === "services" || currentKey.startsWith("service:"),
+      links: SERVICE_IDS.map((id) => ({
+        path: to(`service:${id}`),
+        label: t.services[id].name,
+        current: currentKey === `service:${id}`,
+      })),
+    },
+    staff: {
+      active: currentKey === "staff" || currentKey.startsWith("dentist:"),
+      links: [
+        { path: to("staff"), label: t.ui.meetTeam, current: currentKey === "staff" },
+        ...DENTISTS.map((d) => ({
+          path: to(`dentist:${d.slug}`),
+          label: d.name,
+          current: currentKey === `dentist:${d.slug}`,
+        })),
+      ],
+    },
+  };
   // Holiday offer: the "Offer" menu link shows only while the offer runs.
   // Decided at build time, then re-checked in the browser so the link
   // disappears after the end date even before the next rebuild.
@@ -42,23 +60,25 @@ function Header() {
 
   const [navigatorStyle, setNavigatorStyle] = useState({});
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isServicesOpen, setIsServicesOpen] = useState(false);
+  // Which desktop dropdown is open ("services", "staff" or null)
+  const [openDropdown, setOpenDropdown] = useState(null);
   // Holiday offer: decided at build time, then re-checked in the browser
   // so it disappears after the end date even before the next rebuild.
-  const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
-  const servicesRef = useRef(null);
-  const servicesButtonRef = useRef(null);
+  // Which sub-list is open in the phone menu ("services", "staff" or null)
+  const [openMobileGroup, setOpenMobileGroup] = useState(null);
+  const dropdownRefs = useRef({});
+  const dropdownButtonRefs = useRef({});
 
-  // Services dropdown: close on outside click or Escape
+  // Desktop dropdown: close on outside click or Escape
   useEffect(() => {
-    if (!isServicesOpen) return undefined;
+    if (!openDropdown) return undefined;
     const onClick = (e) => {
-      if (!servicesRef.current?.contains(e.target)) setIsServicesOpen(false);
+      if (!dropdownRefs.current[openDropdown]?.contains(e.target)) setOpenDropdown(null);
     };
     const onKey = (e) => {
       if (e.key === "Escape") {
-        setIsServicesOpen(false);
-        servicesButtonRef.current?.focus();
+        dropdownButtonRefs.current[openDropdown]?.focus();
+        setOpenDropdown(null);
       }
     };
     document.addEventListener("mousedown", onClick);
@@ -67,11 +87,13 @@ function Header() {
       document.removeEventListener("mousedown", onClick);
       document.removeEventListener("keydown", onKey);
     };
-  }, [isServicesOpen]);
+  }, [openDropdown]);
 
-  // Close the dropdown when focus leaves it (keyboard users tabbing past)
-  const onServicesBlur = (e) => {
-    if (!servicesRef.current?.contains(e.relatedTarget)) setIsServicesOpen(false);
+  // Close a dropdown when focus leaves it (keyboard users tabbing past)
+  const onDropdownBlur = (key) => (e) => {
+    if (!dropdownRefs.current[key]?.contains(e.relatedTarget)) {
+      setOpenDropdown((open) => (open === key ? null : open));
+    }
   };
 
   const closeMobileMenu = (returnFocus = false) => {
@@ -97,16 +119,19 @@ function Header() {
     }
   }, [location.pathname]);
 
-  // Mobile menu: show the services list already open when on a service page
+  // Phone menu: open the sub-list of the section you are in
+  // (e.g. the dentists list when on a dentist's page)
   useEffect(() => {
-    if (isMobileMenuOpen) setIsMobileServicesOpen(onServicePage);
+    if (isMobileMenuOpen) {
+      setOpenMobileGroup(Object.keys(DROPDOWNS).find((k) => DROPDOWNS[k].active) || null);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isMobileMenuOpen]);
 
   // Close the menu on page change
   useEffect(() => {
     setIsMobileMenuOpen(false);
-    setIsServicesOpen(false);
+    setOpenDropdown(null);
   }, [location.pathname]);
 
   // Mobile menu: focus first link, close with Escape, keep Tab inside
@@ -158,30 +183,34 @@ function Header() {
           {/* Desktop Menu */}
           <div className="header__menu-desktop">
             {menuLinks.map(({ key, path, label, end }) =>
-              key === "services" ? (
+              DROPDOWNS[key] ? (
                 <div
                   key={key}
                   className="header__dropdown"
-                  ref={servicesRef}
-                  onBlur={onServicesBlur}
+                  ref={(el) => {
+                    dropdownRefs.current[key] = el;
+                  }}
+                  onBlur={onDropdownBlur(key)}
                 >
                   <button
-                    ref={servicesButtonRef}
+                    ref={(el) => {
+                      dropdownButtonRefs.current[key] = el;
+                    }}
                     type="button"
-                    className={`header__menu-item header__dropdown-btn ${onServicePage ? "active" : ""}`}
-                    aria-expanded={isServicesOpen}
-                    aria-controls="services-menu"
-                    onClick={() => setIsServicesOpen((open) => !open)}
+                    className={`header__menu-item header__dropdown-btn ${DROPDOWNS[key].active ? "active" : ""}`}
+                    aria-expanded={openDropdown === key}
+                    aria-controls={`${key}-menu`}
+                    onClick={() => setOpenDropdown((open) => (open === key ? null : key))}
                   >
                     {label}
                     <FaChevronDown aria-hidden="true" className="header__chevron" />
                   </button>
                   <ul
-                    id="services-menu"
+                    id={`${key}-menu`}
                     className="header__dropdown-list"
-                    hidden={!isServicesOpen}
+                    hidden={openDropdown !== key}
                   >
-                    {serviceLinks.map((s) => (
+                    {DROPDOWNS[key].links.map((s) => (
                       <li key={s.path}>
                         <Link to={s.path} aria-current={s.current ? "page" : undefined}>
                           {s.label}
@@ -262,24 +291,24 @@ function Header() {
               <FaTimes aria-hidden="true" />
             </button>
             {menuLinks.map(({ key, path, label, end }) =>
-              key === "services" ? (
+              DROPDOWNS[key] ? (
                 <div key={key} className="header__mobile-group">
                   <button
                     type="button"
-                    className={`header__mobile-toggle ${onServicePage ? "active" : ""}`}
-                    aria-expanded={isMobileServicesOpen}
-                    aria-controls="mobile-services"
-                    onClick={() => setIsMobileServicesOpen((open) => !open)}
+                    className={`header__mobile-toggle ${DROPDOWNS[key].active ? "active" : ""}`}
+                    aria-expanded={openMobileGroup === key}
+                    aria-controls={`mobile-${key}`}
+                    onClick={() => setOpenMobileGroup((open) => (open === key ? null : key))}
                   >
                     {label}
                     <FaChevronDown aria-hidden="true" className="header__chevron" />
                   </button>
                   <ul
-                    id="mobile-services"
+                    id={`mobile-${key}`}
                     className="header__mobile-sublist"
-                    hidden={!isMobileServicesOpen}
+                    hidden={openMobileGroup !== key}
                   >
-                    {serviceLinks.map((s) => (
+                    {DROPDOWNS[key].links.map((s) => (
                       <li key={s.path}>
                         <Link to={s.path} aria-current={s.current ? "page" : undefined}>
                           {s.label}
