@@ -18,7 +18,7 @@ const app = (
 const container = document.getElementById("root");
 
 // Pages are prerendered at build time; attach React to the existing HTML.
-if (container.hasChildNodes()) {
+if (container.firstElementChild) {
   ReactDOM.hydrateRoot(container, app);
 } else {
   ReactDOM.createRoot(container).render(app);

@@ -8,6 +8,7 @@ import Contact from "../Contact/Contact";
 import Home from "../Home/Home";
 import Services from "../Services/Services";
 import Staff from "../Staff/Staff";
+import Offer from "../Offer/Offer";
 import Seo from "../Seo/Seo";
 import DisplayOptions from "../DisplayOptions/DisplayOptions";
 import PrivacyPolicy from "../Legal/PrivacyPolicy";
@@ -18,6 +19,7 @@ import ServiceDetail from "../ServiceDetail/ServiceDetail";
 import DentistDetail from "../DentistDetail/DentistDetail";
 import { ROUTES } from "../../seo/routes";
 import { useLang } from "../../i18n";
+import { markAppMounted } from "../../config/offer";
 
 // Which component shows each page (same component for both languages)
 function pageElement(key) {
@@ -30,6 +32,8 @@ function pageElement(key) {
       return <Services />;
     case "staff":
       return <Staff />;
+    case "offer":
+      return <Offer />;
     case "contact":
       return <Contact />;
     case "privacy":
@@ -48,6 +52,10 @@ function App() {
   const { t } = useLang();
   const mainRef = useRef(null);
   const isFirstRender = useRef(true);
+
+  useEffect(() => {
+    markAppMounted();
+  }, []);
 
   // On page change: scroll to top and move focus to the new content,
   // so screen-reader and keyboard users know the page changed.

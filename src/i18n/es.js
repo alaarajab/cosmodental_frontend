@@ -16,7 +16,7 @@ const es = {
 
   ui: {
     skip: "Saltar al contenido principal",
-    nav: { home: "Inicio", services: "Servicios", staff: "Nuestro equipo", contact: "Contacto" },
+    nav: { home: "Inicio", services: "Servicios", staff: "Nuestro equipo", offer: "Oferta", contact: "Contacto" },
     mainNav: "Principal",
     mobileNav: "Menú móvil",
     openMenu: "Abrir menú",
@@ -106,6 +106,11 @@ const es = {
       title: "Declaración de accesibilidad | Cosmo Dental Clinic",
       description:
         "El compromiso de Cosmo Dental Clinic con un sitio web accesible que cumple con WCAG 2.1 AA.",
+    },
+    offer: {
+      title: "Ofertas de temporada: examen y radiografías gratis | Cosmo Dental Clinic",
+      description:
+        "Examen y radiografías gratis para pacientes nuevos y 15% de descuento para pacientes que pagan por su cuenta en Cosmo Dental Clinic, Northlake, IL. Hasta el 15 de enero de 2027.",
     },
     notFound: {
       title: "Página no encontrada | Cosmo Dental Clinic",
@@ -412,6 +417,11 @@ const es = {
     ["¿Duele un tratamiento de conducto?", "El tratamiento de conducto se hace con anestesia local, por lo que la mayoría de los pacientes siente presión, no dolor. Normalmente se hace para quitar el dolor que causa un diente infectado."],
     ["¿Puedo enviar mi información médica por el sitio web?", "Por favor, no lo haga. Para proteger su privacidad, comparta su información de salud o de seguro por teléfono o en persona, no por el formulario ni por correo electrónico."],
   ],
+
+  offerPage: {
+    h1: "Ofertas de temporada",
+    ended: "Nuestras ofertas de temporada terminaron el 15 de enero de 2027. Siempre nos da gusto recibir pacientes nuevos: pida una cita o llámenos.",
+  },
 
   staffPage: {
     h1: "Conozca a nuestro equipo",

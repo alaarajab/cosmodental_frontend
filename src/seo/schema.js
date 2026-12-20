@@ -229,7 +229,9 @@ export function schemasFor(route, siteUrl) {
         ? t.ui.nav.staff
         : route.key === "contact"
           ? t.ui.nav.contact
-          : route.title.split(" | ")[0];
+          : route.key === "offer"
+            ? t.ui.nav.offer
+            : route.title.split(" | ")[0];
   out.push(crumbs([[homeName, homePath], [label, route.path]]));
   return out;
 }

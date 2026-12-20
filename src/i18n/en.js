@@ -14,7 +14,7 @@ const en = {
 
   ui: {
     skip: "Skip to main content",
-    nav: { home: "Home", services: "Services", staff: "Our Team", contact: "Contact" },
+    nav: { home: "Home", services: "Services", staff: "Our Team", offer: "Offer", contact: "Contact" },
     mainNav: "Main",
     mobileNav: "Mobile",
     openMenu: "Open menu",
@@ -113,6 +113,11 @@ const en = {
       title: "Accessibility Statement | Cosmo Dental Clinic",
       description:
         "Cosmo Dental Clinic's commitment to an accessible website that meets WCAG 2.1 AA.",
+    },
+    offer: {
+      title: "Holiday Offers: Free Exam & X-Rays | Cosmo Dental Clinic",
+      description:
+        "Free exam & X-rays for new patients and 15% off treatment for self-pay patients at Cosmo Dental Clinic in Northlake, IL. Ends January 15, 2027.",
     },
     notFound: {
       title: "Page Not Found | Cosmo Dental Clinic",
@@ -419,6 +424,11 @@ const en = {
     ["Is a root canal painful?", "Root canal treatment is done with local anesthesia, so most patients feel pressure rather than pain during the procedure. It is usually done to relieve the pain caused by an infected tooth."],
     ["Can I send my medical information through the website?", "Please don't. To protect your privacy, share health or insurance details with us by phone or in person — not through the contact form or email."],
   ],
+
+  offerPage: {
+    h1: "Holiday Offers",
+    ended: "Our holiday offers ended on January 15, 2027. We're always happy to welcome new patients — book a visit or give us a call.",
+  },
 
   staffPage: {
     h1: "Meet Our Team",

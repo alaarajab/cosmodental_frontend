@@ -31,6 +31,7 @@ export const PAGES = {
   home: { en: "/", es: "/es" },
   services: { en: "/services", es: "/es/servicios" },
   staff: { en: "/staff", es: "/es/equipo" },
+  offer: { en: "/offer", es: "/es/oferta" },
   contact: { en: "/contact", es: "/es/contacto" },
   accessibility: { en: "/accessibility", es: "/es/accesibilidad" },
   privacy: { en: "/privacy-policy" },
