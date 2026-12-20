@@ -14,7 +14,7 @@ const en = {
 
   ui: {
     skip: "Skip to main content",
-    nav: { home: "Home", services: "Services", staff: "Our Team", offer: "Offer", contact: "Contact" },
+    nav: { home: "Home", services: "Services", staff: "Our Team", offer: "Offers", contact: "Contact" },
     mainNav: "Main",
     mobileNav: "Mobile",
     openMenu: "Open menu",
@@ -59,6 +59,8 @@ const en = {
       fine: "Free exam & X-rays: new patients only. Nothing is billed to you or your insurance for this visit.",
       insurance: "We accept most Medicaid and PPO dental insurance plans.",
       cta: "Book Your Free Exam",
+      // home page button → Offer page: [bold part, rest]
+      heroBtn: ["Holiday Offers:", "Free Exam & X-Rays"],
     },
   },
 

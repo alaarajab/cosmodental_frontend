@@ -16,7 +16,7 @@ const es = {
 
   ui: {
     skip: "Saltar al contenido principal",
-    nav: { home: "Inicio", services: "Servicios", staff: "Nuestro equipo", offer: "Oferta", contact: "Contacto" },
+    nav: { home: "Inicio", services: "Servicios", staff: "Nuestro equipo", offer: "Ofertas", contact: "Contacto" },
     mainNav: "Principal",
     mobileNav: "Menú móvil",
     openMenu: "Abrir menú",
@@ -61,6 +61,8 @@ const es = {
       fine: "Examen y radiografías gratis: solo para pacientes nuevos. No se cobra nada a usted ni a su seguro por esta visita.",
       insurance: "Aceptamos la mayoría de los planes de Medicaid y seguros dentales PPO.",
       cta: "Reserve su examen gratis",
+      // botón de la página de inicio → página de oferta: [parte en negrita, resto]
+      heroBtn: ["Ofertas de temporada:", "examen y radiografías gratis"],
     },
   },
 

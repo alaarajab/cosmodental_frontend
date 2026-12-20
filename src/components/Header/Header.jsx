@@ -2,7 +2,7 @@ import "./Header.css";
 import logo from "../../assets/cosmo_dental_logo_220x80.png";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
-import { FaPhoneAlt, FaBars, FaTimes, FaChevronDown } from "react-icons/fa";
+import { FaPhoneAlt, FaBars, FaTimes, FaChevronDown, FaGift, FaArrowRight } from "react-icons/fa";
 import { CLINIC } from "../../config/clinic";
 import { offerActive, initialOfferShown } from "../../config/offer";
 import { useLang } from "../../i18n";
@@ -316,6 +316,15 @@ function Header() {
             </span>
           </h1>
           <p className="header__subtitle">{t.header.subtitle}</p>
+          {showOffer && (
+            <Link to={to("offer")} className="hero-offer">
+              <FaGift aria-hidden="true" className="hero-offer__icon" />
+              <span>
+                <strong>{t.header.offer.heroBtn[0]}</strong> {t.header.offer.heroBtn[1]}
+              </span>
+              <FaArrowRight aria-hidden="true" className="hero-offer__arrow" />
+            </Link>
+          )}
           <div className="header__actions">
             <Link to={to("contact")} className="btn btn--primary">
               {t.ui.book}
