@@ -21,11 +21,14 @@ function Header() {
   const DROPDOWNS = {
     services: {
       active: currentKey === "services" || currentKey.startsWith("service:"),
-      links: SERVICE_IDS.map((id) => ({
-        path: to(`service:${id}`),
-        label: t.services[id].name,
-        current: currentKey === `service:${id}`,
-      })),
+      links: [
+        { path: to("services"), label: t.ui.allServices, current: currentKey === "services" },
+        ...SERVICE_IDS.map((id) => ({
+          path: to(`service:${id}`),
+          label: t.services[id].name,
+          current: currentKey === `service:${id}`,
+        })),
+      ],
     },
     staff: {
       active: currentKey === "staff" || currentKey.startsWith("dentist:"),

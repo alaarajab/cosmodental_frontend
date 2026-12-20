@@ -33,7 +33,8 @@ const en = {
     hoursCall: "Call us for current office hours.",
     breadcrumb: "Breadcrumb",
     learnMore: "Learn more",
-    meetTeam: "Meet the whole team",
+    meetTeam: "Meet Our Dentists",
+    allServices: "View All Services",
   },
 
   display: {

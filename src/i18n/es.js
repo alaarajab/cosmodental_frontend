@@ -35,7 +35,8 @@ const es = {
     hoursCall: "Llámenos para conocer nuestro horario actual.",
     breadcrumb: "Ruta de navegación",
     learnMore: "Más información",
-    meetTeam: "Conozca a todo el equipo",
+    meetTeam: "Conozca a nuestros dentistas",
+    allServices: "Ver todos los servicios",
   },
 
   display: {
